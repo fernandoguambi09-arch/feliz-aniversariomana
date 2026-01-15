@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversário Mana ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-top: 20px;
+            animation: piscar 1.5s infinite;
+        }
+
+        h2 {
+            font-size: 1.6em;
+            margin-top: 10px;
+        }
+
+        p {
+            font-size: 1.2em;
+            margin: 20px;
+        }
+
+        /* SLIDER */
+        .slider {
+            width: 90%;
+            max-width: 300px;
+            height: 380px;
+            margin: 20px auto;
+            position: relative;
+        }
+
+        .slider img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            position: absolute;
+            opacity: 0;
+            transition: opacity 1s;
+            animation: flutuar 4s ease-in-out infinite;
+        }
+
+        .slider img.active {
+            opacity: 1;
+        }
+
+        /* ANIMAÇÃO FLUTUAR */
+        @keyframes flutuar {
+            0%   { transform: translateY(0); }
+            50%  { transform: translateY(-15px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* BOTÃO */
+        button {
+            background: #ff4081;
+            border: none;
+            padding: 15px 25px;
+            font-size: 1.1em;
+            color: white;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #e73370;
+        }
+
+        footer {
+            margin: 30px 0;
+            font-size: 1.1em;
+        }
+
+        @keyframes piscar {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        /* CORAÇÕES */
+        .coracao {
+            position: fixed;
+            bottom: -20px;
+            font-size: 22px;
+            animation: subir 6s linear infinite;
+        }
+
+        @keyframes subir {
+            to {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+
+        /* FOGOS */
+        .fogo {
+            position: fixed;
+            font-size: 26px;
+            animation: explodir 2s linear;
+        }
+
+        @keyframes explodir {
+            from { transform: scale(0); opacity: 1; }
+            to { transform: scale(3); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body onclick="ativarSom()">
+
+    <!-- MÚSICA (AUTOMÁTICA + DESMUTE AO TOQUE) -->
+    <audio id="musica" autoplay loop muted>
+        <source src="Jovanie_-_Happy_Birthday_(mp3.pm).mp3" type="audio/mpeg">
+    </audio>
+
+    <h1>🎉 Feliz 25 Anos, Mana Gervácia! 🎂</h1>
+    <h2>🎈 Um dia especial para uma pessoa incrível 🎈</h2>
+
+    <p>
+        Hoje celebramos os teus <strong>25 anos</strong> 💖  
+        Que a tua vida seja sempre cheia de amor, saúde,
+        felicidade e sonhos realizados ✨
+    </p>
+
+    <!-- SLIDER -->
+    <div class="slider">
+        <img src="foto1.jpg" class="active">
+        <img src="foto2.jpg">
+        <img src="foto3.jpg">
+        <img src="foto4.jpg">
+    </div>
+
+    <button onclick="surpresa()">🎁 Clica para surpresa</button>
+
+    <footer>
+        <p>Com muito amor, do teu irmão ❤️</p>
+    </footer>
+
+    <script>
+        /* SLIDES AUTOMÁTICOS */
+        let index = 0;
+        const slides = document.querySelectorAll(".slider img");
+
+        setInterval(() => {
+            slides[index].classList.remove("active");
+            index = (index + 1) % slides.length;
+            slides[index].classList.add("active");
+        }, 3000);
+
+        /* ATIVAR SOM NO PRIMEIRO TOQUE */
+        function ativarSom() {
+            const musica = document.getElementById("musica");
+            musica.muted = false;
+            musica.play();
+        }
+
+        /* CORAÇÕES */
+        function criarCoracao() {
+            const c = document.createElement("div");
+            c.className = "coracao";
+            c.innerHTML = "❤️";
+            c.style.left = Math.random() * 100 + "vw";
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 6000);
+        }
+        setInterval(criarCoracao, 600);
+
+        /* FOGOS */
+        function fogo() {
+            const f = document.createElement("div");
+            f.className = "fogo";
+            f.innerHTML = "🎆";
+            f.style.left = Math.random() * 100 + "vw";
+            f.style.top = Math.random() * 100 + "vh";
+            document.body.appendChild(f);
+            setTimeout(() => f.remove(), 2000);
+        }
+
+        function surpresa() {
+            alert("🎉 Parabéns Mana Gervácia! Que Deus te abençoe sempre 💖🎂");
+            for (let i = 0; i < 10; i++) fogo();
+        }
+    </script>
+
+</body>
+</html>
+
